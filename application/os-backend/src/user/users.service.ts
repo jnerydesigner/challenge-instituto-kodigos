@@ -28,4 +28,8 @@ export class UsersService {
       user.passwordHash,
     );
   }
+
+  async findById(id: string) {
+    return this.userRepository.findById(id);
+  }
 }

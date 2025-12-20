@@ -9,5 +9,9 @@ Content-Type: application/json
 {
     "name": "John Doe",
     "email": "john.doe@example.com",
-    "password": "password123"
+    "password": "123456"
 }
+
+
+### Find By Id User
+GET http://localhost:3000/users/g8gauvcq37yxgm2cvhx4eyv0

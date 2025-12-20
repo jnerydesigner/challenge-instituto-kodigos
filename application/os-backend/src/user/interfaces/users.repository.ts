@@ -7,6 +7,7 @@ export interface UsersRepository {
     name: string,
     password: string,
   ): Promise<UserEntity>;
+  findById(id: string): Promise<UserEntity | null>;
 }
 
 export const USER_REPOSITORY = 'USER_REPOSITORY';
