@@ -1,0 +1,68 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  email        String      @unique
+  name         String?
+  passwordHash String      @map("password_hash")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+  workOrders   WorkOrder[]
+
+  @@map("users")
+}
+
+model WorkOrder {
+  id                  Int                  @id @default(autoincrement())
+  userId              Int
+  user                User                 @relation(fields: [userId], references: [id])
+  description         String
+  status              String
+  createdAt           DateTime             @default(now()) @map("created_at")
+  updatedAt           DateTime             @updatedAt @map("updated_at")
+  workOrderChecklists WorkOrderChecklist[]
+  workOrderPhotos     WorkOrderPhoto[]
+
+  @@map("work_orders")
+}
+
+model WorkOrderChecklist {
+  id              Int           @id @default(autoincrement())
+  workOrderId     Int
+  workOrder       WorkOrder     @relation(fields: [workOrderId], references: [id])
+  checklistItemId Int
+  checklistItem   ChecklistItem @relation(fields: [checklistItemId], references: [id])
+  checked         Boolean
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  @@map("work_order_checklists")
+}
+
+model ChecklistItem {
+  id                  Int                  @id @default(autoincrement())
+  title               String
+  isActive            Boolean
+  createdAt           DateTime             @default(now()) @map("created_at")
+  updatedAt           DateTime             @updatedAt @map("updated_at")
+  workOrderChecklists WorkOrderChecklist[]
+
+  @@map("checklist_items")
+}
+
+model WorkOrderPhoto {
+  id          Int       @id @default(autoincrement())
+  workOrderId Int
+  workOrder   WorkOrder @relation(fields: [workOrderId], references: [id])
+  url         String
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("work_order_photos")
+}

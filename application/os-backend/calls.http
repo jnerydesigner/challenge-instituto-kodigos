@@ -1,0 +1,13 @@
+### Get All Users
+GET http://localhost:3000/users
+
+
+### Create User
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "password": "password123"
+}
