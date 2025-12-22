@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { WorkOrderPhotosRepository } from '@root/orders/interface/work-order-photos.repository';
 import { WorkOrderPhotoEntity } from '@root/orders/entities/work-order-photo.entity';
+import { WorkOrderPhotoMapper } from '@root/orders/mappers/work-order-photo.mapper';
 
 @Injectable()
 export class PrismaWorkOrderPhotosRepository implements WorkOrderPhotosRepository {
@@ -11,26 +12,21 @@ export class PrismaWorkOrderPhotosRepository implements WorkOrderPhotosRepositor
     const photos = await this.prisma.workOrderPhoto.findMany({
       where: { workOrderId },
     });
-    return photos.map(this.toEntity);
+    return photos.map((photo) => WorkOrderPhotoMapper.toResponse(photo));
   }
 
   async addPhoto(
     workOrderId: string,
     url: string,
   ): Promise<WorkOrderPhotoEntity> {
+    const workrOrderPhotoEntity = WorkOrderPhotoEntity.create(workOrderId, url);
+    const workerPhotoMapper = WorkOrderPhotoMapper.toPersistent(
+      workrOrderPhotoEntity,
+    );
     const photo = await this.prisma.workOrderPhoto.create({
-      data: { workOrderId, url },
+      data: workerPhotoMapper,
     });
 
-    return this.toEntity(photo);
-  }
-
-  private toEntity(photo: any): WorkOrderPhotoEntity {
-    return new WorkOrderPhotoEntity(
-      photo.id,
-      photo.workOrderId,
-      photo.url,
-      photo.createdAt,
-    );
+    return WorkOrderPhotoMapper.toResponse(photo);
   }
 }
