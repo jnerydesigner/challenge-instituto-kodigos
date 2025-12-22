@@ -1,0 +1,54 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity USERS {
+  + id : string <<PK>>
+  --
+  name : string
+  email : string
+  passwordHash : string
+  createdAt : datetime
+  updateddAt : datetime
+}
+
+entity CHECKLIST_ITEMS {
+  + id : string <<PK>>
+  --
+  title : string
+  isActive : boolean
+}
+
+entity WORK_ORDERS {
+  + id : string <<PK>>
+  --
+  userId : string <<FK>>
+  description : string
+  status : string
+  createdAt : datetime
+  updatedAt : datetime
+}
+
+entity WORK_ORDER_CHECKLIST {
+  + id : string <<PK>>
+  --
+  workOrderId : string <<FK>>
+  checklistItemId : string <<FK>>
+  checked : boolean
+}
+
+entity WORK_ORDER_PHOTOS {
+  + id : string <<PK>>
+  --
+  workOrderId : string <<FK>>
+  url : string
+  createdAt : datetime
+}
+
+' Relacionamentos
+USERS ||--o{ WORK_ORDERS : cria
+WORK_ORDERS ||--o{ WORK_ORDER_CHECKLIST : possui
+CHECKLIST_ITEMS ||--o{ WORK_ORDER_CHECKLIST : usa
+WORK_ORDERS ||--o{ WORK_ORDER_PHOTOS : anexa
+
+@enduml
