@@ -8,7 +8,7 @@ import LoginView from "../pages/LoginView.vue";
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: "/", redirect: "/login" },
+    { path: "/", redirect: "/work-orders" },
     { path: "/login", component: LoginView },
 
     {

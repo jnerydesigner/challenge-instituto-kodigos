@@ -1,14 +1,9 @@
-import { WorkOrderChecklistEntity } from '../entities/work-order-check-list.entity';
+import { OrderGeneralOutput } from '@root/orders/mappers/work-order-check-list.mapper';
 
 export interface WorkOrderChecklistRepository {
-  findByWorkOrder(workOrderId: string): Promise<WorkOrderChecklistEntity[]>;
+  findByWorkOrder(workOrderId: string): Promise<OrderGeneralOutput>;
 
-  addItem(
-    workOrderId: string,
-    checklistItemId: string,
-  ): Promise<WorkOrderChecklistEntity>;
-
-  checkItem(id: string, checked: boolean): Promise<void>;
+  checkItem(id: string, checked: boolean): Promise<boolean>;
 }
 
 export const WORK_ORDER_CHECKLIST_REPOSITORY =

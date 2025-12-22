@@ -5,7 +5,7 @@ export interface ChecklistItemsRepository {
   findActive(): Promise<ChecklistItemEntity[]>;
   findById(id: string): Promise<ChecklistItemEntity | null>;
 
-  create(title: string, isActive?: boolean): Promise<ChecklistItemEntity>;
+  create(orderId: string, title: string): Promise<ChecklistItemEntity>;
 
   updateStatus(id: string, isActive: boolean): Promise<void>;
 }

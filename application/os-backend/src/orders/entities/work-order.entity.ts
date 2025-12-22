@@ -1,20 +1,25 @@
-export type WorkOrderStatus = 'OPEN' | 'DONE';
+import { generateCuid } from '@root/utils/generate-cuid.util';
+
+export enum WorkOrderStatusEnum {
+  OPEN = 'OPEN',
+  DONE = 'DONE',
+}
 
 export class WorkOrderEntity {
-  id?: number;
-  userId: number;
+  id?: string;
+  userId: string;
   description: string;
-  status: WorkOrderStatus;
+  status: WorkOrderStatusEnum;
   createdAt: Date;
   updatedAt: Date;
 
   constructor(
-    userId: number,
+    userId: string,
     description: string,
-    status: WorkOrderStatus,
+    status: WorkOrderStatusEnum,
     createdAt: Date,
     updatedAt: Date,
-    id?: number,
+    id?: string,
   ) {
     this.userId = userId;
     this.description = description;
@@ -24,18 +29,20 @@ export class WorkOrderEntity {
     this.id = id;
   }
 
-  static create(userId: number, description: string) {
+  static create(userId: string, description: string) {
+    const id = generateCuid();
     return new WorkOrderEntity(
       userId,
       description,
-      'OPEN',
+      WorkOrderStatusEnum.OPEN,
       new Date(),
       new Date(),
+      id,
     );
   }
 
   markAsDone() {
-    this.status = 'DONE';
+    this.status = WorkOrderStatusEnum.DONE;
     this.updatedAt = new Date();
   }
 }

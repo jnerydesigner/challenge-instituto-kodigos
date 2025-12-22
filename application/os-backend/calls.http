@@ -1,5 +1,3 @@
-### Get All Users
-GET http://localhost:3000/users
 
 
 ### Create User
@@ -13,5 +11,37 @@ Content-Type: application/json
 }
 
 
+### Get All Users
+GET http://localhost:3000/users
+
+
 ### Find By Id User
 GET http://localhost:3000/users/g8gauvcq37yxgm2cvhx4eyv0
+
+
+### Find By Orders
+GET http://localhost:3000/orders
+
+### Create Order
+POST  http://localhost:3000/orders
+Content-Type: application/json
+
+{
+    "userId": "cmjephzsl00005l82aeop8gxa",
+    "description": "Fix the leaking pipe in the kitchen."
+}
+
+
+
+### Find By Orders
+GET http://localhost:3000/orders/checklist-items
+
+
+### Find By Orders
+POST http://localhost:3000/orders/checklist-items
+Content-Length: application/json
+
+{
+    "title": "Posicionar o cano na pia",
+    "orderId": "cmjephzsl00005l82aeop8gxa"
+}
